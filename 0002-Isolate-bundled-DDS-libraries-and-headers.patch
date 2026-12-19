@@ -1,7 +1,7 @@
-From 161fc3644a721335251bd3deb8755f21a1820c19 Mon Sep 17 00:00:00 2001
+From 14c04bf1a90ffbd9bf65a8fbfe631f2dbc2f59e4 Mon Sep 17 00:00:00 2001
 From: Yoshiki Obinata <mqcmd196@hotmail.co.jp>
 Date: Thu, 26 Nov 2026 14:52:36 +0900
-Subject: [PATCH 2/2] Isolate bundled DDS libraries and headers
+Subject: [PATCH 2/3] Isolate bundled DDS libraries and headers
 
 ---
  CMakeLists.txt                  | 15 ++++---
