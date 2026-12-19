@@ -19,6 +19,15 @@ foreach(library ddsc ddscxx)
         message(FATAL_ERROR "Failed to isolate ${library}: ${patch_result}")
     endif()
 
+    if(CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")
+        # Move section headers back to EOF so debugedit doesn't overwrite them.
+        execute_process(COMMAND "${CMAKE_OBJCOPY}" "${output}"
+            RESULT_VARIABLE objcopy_result)
+        if(NOT objcopy_result EQUAL 0)
+            message(FATAL_ERROR "Failed to rewrite ${soname}: ${objcopy_result}")
+        endif()
+    endif()
+
     add_library(unitree_${library} SHARED IMPORTED GLOBAL)
     set_target_properties(unitree_${library} PROPERTIES
         IMPORTED_LOCATION "${output}"
